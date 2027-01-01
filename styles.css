@@ -918,7 +918,8 @@ a:focus-visible {
   pointer-events: none;
 }
 .bloom-root:not([data-scene="song"]) #spotify-iframe {
-  display: none;
+  visibility: hidden;
+  pointer-events: none;
 }
 .letter-body p.lead::first-letter {
   float: left;
@@ -2248,12 +2249,14 @@ a:focus-visible {
   color: var(--bloom-ink);
 }
 .spotify-box {
+  width: 100%;
+  min-width: 0;
   border-radius: 12px;
   overflow: hidden;
   background: #181414;
   box-shadow: 0 10px 24px -10px rgba(34, 18, 12, 0.35);
 }
-.spotify-box iframe { display: block; width: 100%; height: 152px; }
+.spotify-box iframe { display: block; width: 100%; min-width: 0; height: 152px; }
 .song-progress-inline {
   height: 5px;
   border-radius: 999px;
@@ -2940,12 +2943,46 @@ a:focus-visible {
 }
 
 @media (max-width: 720px) {
+  .scene-scroll {
+    padding: calc(var(--safe-top) + 66px) 14px calc(var(--dock-space) + 18px);
+    overflow-x: hidden;
+  }
+
+  /* Cover */
+  .scene-cover {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    align-content: safe center;
+    padding: calc(var(--safe-top) + 66px) 16px 24px;
+  }
+  .cover-inner { gap: clamp(14px, 2.8vh, 24px); }
+  .cover-names h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(44px, 12.5vw, 58px);
+    line-height: 1.02;
+  }
+  .cover-names h1 .swan-heading-mark {
+    height: 36px;
+    margin: 2px 0 0;
+  }
+  .envelope { --w: min(86vw, 340px); }
+
+  /* Table hub (3+3+2 centered) */
   .scene-table {
-    justify-content: center;
-    padding: 138px 12px 106px;
+    justify-content: safe center;
+    padding: 132px 12px 104px;
+    overflow-x: hidden;
   }
   .table-intro {
     margin-bottom: clamp(14px, 2.6vh, 22px);
+  }
+  .table-intro .bloom-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
   }
   .table-intro .bloom-title {
     font-size: clamp(24px, 6.8vw, 31px);
@@ -2991,13 +3028,357 @@ a:focus-visible {
     font-size: 13.5px;
     padding: 3px 10px 4px;
   }
-  .polaroid-table { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
-  .book-spread { grid-template-columns: 1fr; min-height: auto; }
+
+  /* Letter — unrotate so tall sheet stays dead-center */
+  .letter-paper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 38px 20px 44px;
+    transform: none;
+    overflow: hidden;
+  }
+  .letter-body {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .letter-body > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .letter-body p {
+    overflow-wrap: break-word;
+    font-size: clamp(17.5px, 4.7vw, 19.5px);
+    line-height: 1.66;
+  }
+  .letter-sprig { width: 78px; top: 10px; right: 10px; }
+  .filigree { width: 40px; height: 40px; }
+
+  /* What I love (Bouquet of Reasons) — scrollable & compact */
+  .scene-reasons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(var(--safe-top) + 64px) 14px 102px;
+  }
+  .reasons-stage {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    gap: 14px;
+  }
+  .bouquet-art {
+    width: 156px;
+    height: 215px;
+  }
+  .bouquet-stem {
+    height: 196px;
+    bottom: 10px;
+  }
+  .bouquet-twine-tie {
+    width: 40px;
+    height: 30px;
+    bottom: 48px;
+  }
+  .bouquet-ribbon-bow {
+    width: 120px;
+    bottom: -18px;
+  }
+  .bouquet-count-note {
+    margin-top: 2px;
+    font-size: 13.5px;
+  }
+  .bouquet-art.is-tied + .bouquet-count-note {
+    margin-top: 24px;
+  }
+  .reason-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 22px 18px 20px 26px;
+    gap: 12px;
+  }
+  .reason-eyelet { left: 11px; width: 13px; height: 13px; }
+  .reason-top,
+  .reason-text,
+  .reason-controls { padding-left: 12px; }
+  .reason-quote-mark { top: 38px; left: 26px; font-size: 44px; }
+  .reason-text {
+    min-height: 0;
+    margin: 2px 0;
+    font-size: clamp(19px, 5vw, 22px);
+    line-height: 1.38;
+  }
+  .reason-card.is-tied .reason-text { min-height: 0; margin: 6px 0 2px; }
+
+  /* Our story (Open book) — full width on mobile, arrows below */
+  .scene-story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: calc(var(--safe-top) + 66px) 10px 102px;
+  }
+  .story-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+    gap: 10px 16px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .storybook {
+    grid-column: 1 / -1;
+    order: 1;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 7px 9px 9px;
+  }
+  .storybook::before,
+  .storybook::after { width: 4px; }
+  .storybook::before { left: 5px; }
+  .storybook::after { right: 5px; }
+  .story-nav.prev { order: 2; justify-self: end; width: 40px; height: 40px; }
+  .story-nav.next { order: 3; justify-self: start; width: 40px; height: 40px; }
+  .book-spread {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
   .book-gutter { display: none; }
-  .book-left { border-bottom: 1px solid rgba(184, 147, 82, 0.25); padding-bottom: 20px; }
+  .book-page {
+    height: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 20px 18px;
+    overflow: visible;
+  }
+  .book-left {
+    justify-content: center;
+    gap: 10px;
+    border-radius: 3px 3px 0 0;
+    border-bottom: 1px solid rgba(184, 147, 82, 0.25);
+    padding: 18px 16px 14px;
+  }
+  .book-right {
+    border-radius: 0 0 3px 3px;
+    padding: 18px 18px 22px;
+    overflow: visible;
+  }
+  .book-right .bloom-eyebrow { margin-bottom: 12px; }
+  .book-prose {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    gap: 10px;
+  }
+  .book-prose p {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: clamp(16px, 4.3vw, 18px);
+    line-height: 1.56;
+  }
+  .book-prose p.book-quote {
+    padding: 10px 8px;
+    line-height: 1.65;
+  }
+  .pressed-specimen { max-height: 220px; }
   .pressed-specimen svg { width: 130px; }
+  .pressed-specimen .specimen-swan {
+    max-width: 240px;
+    max-height: 190px;
+    width: auto;
+    height: auto;
+  }
+  .pressed-specimen .specimen-img {
+    max-width: min(86%, 220px);
+    max-height: 185px;
+  }
+  .pressed-specimen .specimen-photo {
+    max-width: min(80%, 200px);
+    max-height: 215px;
+  }
+  .specimen-tag {
+    margin-top: 0;
+    margin-right: 0;
+    align-self: center;
+    font-size: 16px;
+  }
+  .book-roman { margin-top: 6px; }
+
+  /* Our photos */
+  .photos-header { margin-bottom: 18px; }
+  .polaroid-table { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; padding: 8px 6px 24px; }
+  .polaroid-bud { right: -8px; top: -10px; width: 28px; height: 28px; }
+
+  /* Our date */
+  .scene-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(var(--safe-top) + 66px) 16px 102px;
+  }
+  .date-card {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    transform: none;
+    padding: 28px 20px 30px;
+  }
+  .date-rule { margin: 10px 0 16px; }
+  .wreath-wrap { width: 176px; height: 176px; margin-bottom: 4px; }
+  .date-day { font-size: 68px; }
+  .date-divider { margin: 10px auto 12px; }
+  .date-days-count { font-size: 42px; margin-top: 6px; }
+  .date-days-label { margin-bottom: 12px; }
+
+  /* Our places */
+  .scene-places {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(var(--safe-top) + 66px) 14px 102px;
+  }
+  .places-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+    gap: 14px;
+  }
+  .vintage-map { aspect-ratio: 420 / 260; }
+  .places-info-col { width: 100%; gap: 8px; }
+  .places-info-col .bloom-title { font-size: clamp(24px, 6.4vw, 30px); }
+  .places-address { font-size: 17.5px; line-height: 1.35; margin-top: 0; }
+  .places-note { font-size: 15px; line-height: 1.48; }
+  .places-coords { margin-bottom: 2px; }
+
+  /* Our dreams (Dandelion) — stem clipped cleanly above button & heading */
+  .scene-dreams {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(var(--safe-top) + 64px) 16px 102px;
+  }
+  .dreams-stage {
+    width: 100%;
+    max-width: 420px;
+    gap: 16px;
+  }
+  .dandelion-wrap {
+    width: min(68vw, 224px);
+    aspect-ratio: 340 / 320;
+    overflow: hidden;
+  }
+  .dandelion-btn { margin-top: 6px; }
+  .dreams-copy-col { gap: 12px; }
+
+  /* Our song (Vinyl + Spotify) */
+  .scene-song {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(var(--safe-top) + 66px) 14px 102px;
+  }
+  .song-stage {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    gap: 18px;
+  }
+  .vinyl-col {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8px 0;
+  }
+  .turntable {
+    width: min(64vw, 236px);
+    max-width: 236px;
+  }
+  .tonearm {
+    width: 70px;
+    height: 175px;
+    top: 8%;
+    right: 0;
+    transform-origin: 48px 20px;
+  }
+  .tonearm-pivot { width: 30px; height: 30px; top: 6px; right: 6px; }
+  .tonearm-pivot::after { inset: 12px; }
+  .tonearm-rod { width: 4px; height: 124px; top: 28px; right: 19px; }
+  .tonearm-head { width: 15px; height: 24px; top: 140px; right: 38px; }
+  .song-card {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 16px;
+    gap: 6px;
+  }
+  .song-card .bloom-title { font-size: clamp(26px, 7vw, 34px); }
+  .song-script { font-size: 24px; margin-bottom: 6px; }
+  .song-meta-row { flex-wrap: wrap; gap: 8px; }
+
+  /* Finale */
+  .scene-finale {
+    padding: calc(var(--safe-top) + 58px) 16px 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .finale-layout {
+    min-height: auto;
+    padding-top: 4px;
+    gap: 12px;
+  }
+  .finale-bouquet {
+    width: min(44vw, 150px);
+    margin-bottom: -48px;
+  }
+  .finale-card { padding: 46px 20px 26px; }
+  .finale-seal {
+    right: 8px;
+    bottom: -16px;
+    width: 52px;
+    height: 52px;
+  }
+  .finale-actions { gap: 8px; }
+
+  /* Header popover & dock */
   .sound-label { display: none; }
   .pill-control { padding: 0 12px; }
+  .song-popover {
+    right: 12px;
+    width: calc(100vw - 24px);
+  }
+  .song-pop-caret { right: 60px; }
   .bloom-dock {
     padding: 5px 5px 5px 10px;
     gap: 4px;
