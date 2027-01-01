@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A Letter for Paviya — with love, Rithu</title>
+  <meta name="description" content="Happy New Year, Paviya. A handcrafted digital love letter and keepsake table from your Rithu." />
+  <meta name="theme-color" content="#f4ece0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238e2433' stroke='%23e2c892' stroke-width='3'/%3E%3Cpath d='M32 45C32 45 16 35 16 24.5C16 19.8 19.8 16 24.5 16C27.6 16 30.3 17.7 32 20.3C33.7 17.7 36.4 16 39.5 16C44.2 16 48 19.8 48 24.5C48 35 32 45 32 45Z' fill='%23fbeee6'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" media="(max-aspect-ratio: 0.85)" imagesrcset="assets/bloom/covers/roses-day-portrait-720.avif 720w, assets/bloom/covers/roses-day-portrait-1080.avif 1080w" imagesizes="100vw" type="image/avif" fetchpriority="high" />
+  <link rel="preload" as="image" media="(min-aspect-ratio: 0.8501)" imagesrcset="assets/bloom/covers/roses-day-landscape-1280.avif 1280w, assets/bloom/covers/roses-day-landscape-1920.avif 1920w" imagesizes="max(100vw, 178vh)" type="image/avif" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/bloom/textures/paper-cotton-1024.avif" type="image/avif" />
+  <link rel="preload" as="font" href="assets/bloom/fonts/cormorant-garamond-italic-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="font" href="assets/bloom/fonts/great-vibes-roman-latin.woff2" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20" />
+</head>
+<body>
+  <div id="app" class="bloom-root" data-scene="cover" data-light="day" data-petals="on">
+    <!-- Persistent linen & rose tabletop background -->
+    <div class="table-bg" aria-hidden="true">
+      <picture class="table-picture">
+        <source
+          media="(max-aspect-ratio: 0.85)"
+          type="image/avif"
+          srcset="assets/bloom/covers/roses-day-portrait-720.avif 720w, assets/bloom/covers/roses-day-portrait-1080.avif 1080w"
+          sizes="100vw"
+        />
+        <source
+          media="(max-aspect-ratio: 0.85)"
+          type="image/webp"
+          srcset="assets/bloom/covers/roses-day-portrait-1080.webp"
+        />
+        <source
+          media="(max-aspect-ratio: 1.3)"
+          type="image/avif"
+          srcset="assets/bloom/covers/roses-day-landscape-1280.avif 1280w, assets/bloom/covers/roses-day-landscape-1920.avif 1920w"
+          sizes="max(100vw, 178vh)"
+        />
+        <source
+          media="(max-aspect-ratio: 1.3)"
+          type="image/webp"
+          srcset="assets/bloom/covers/roses-day-landscape-1920.webp"
+        />
+        <source
+          type="image/avif"
+          srcset="assets/bloom/covers/roses-day-landscape-1280.avif 1280w, assets/bloom/covers/roses-day-landscape-1920.avif 1920w"
+          sizes="max(100vw, 178vh)"
+        />
+        <source
+          type="image/webp"
+          srcset="assets/bloom/covers/roses-day-landscape-1920.webp"
+        />
+        <img class="table-photo" src="assets/bloom/covers/roses-day-landscape-1920.avif" alt="" decoding="async" fetchpriority="high" />
+      </picture>
+      <div class="table-light"></div>
+      <div class="table-scrim"></div>
+      <div class="table-vignette"></div>
+      <div id="petals-layer" class="petals-layer"></div>
+      <div id="gust-layer" class="gust-layer"></div>
+    </div>
+
+    <!-- Top Header Chrome -->
+    <header class="gift-header" id="gift-header">
+      <button type="button" class="brand-seal" id="btn-home" aria-label="Back to cover — for Paviya" title="Back to cover">
+        <span class="brand-seal-ring">
+          <span class="brand-initials">R<span class="brand-heart" aria-hidden="true">♥</span>P</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <button type="button" class="pill-control sound-btn" id="btn-sound" aria-pressed="false" aria-label="Toggle gentle music">
+          <span class="sound-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+              <path class="wave-1" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path class="wave-2" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </span>
+          <span class="sound-label" id="sound-label">Tap to hear</span>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+
+        <button type="button" class="icon-control song-pop-btn" id="btn-song-pop" aria-expanded="false" aria-controls="song-popover" aria-label="Our song player" title="Our song">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span class="pop-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+
+        <button type="button" class="icon-control menu-btn" id="btn-menu" aria-expanded="false" aria-controls="settings-drawer" aria-label="Table menu and settings" title="Menu &amp; settings">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="10" y2="7"></line>
+            <line x1="14" y1="7" x2="20" y2="7"></line>
+            <circle cx="12" cy="7" r="2"></circle>
+            <line x1="4" y1="17" x2="8" y2="17"></line>
+            <line x1="12" y1="17" x2="20" y2="17"></line>
+            <circle cx="10" cy="17" r="2"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Anchored "Our song" Popover (matches header music button) -->
+    <aside id="song-popover" class="song-popover" hidden aria-label="Our song player popup">
+      <span class="song-pop-caret" aria-hidden="true"></span>
+      <div class="song-pop-head">
+        <span class="mini-vinyl-icon song-pop-vinyl" aria-hidden="true"></span>
+        <div class="song-pop-copy">
+          <button type="button" class="song-pop-title" id="btn-pop-open-scene">Our song</button>
+          <span class="song-pop-state" id="song-pop-state">Tap play to listen</span>
+        </div>
+        <button type="button" class="song-pop-close" id="btn-pop-close" aria-label="Close song popup">&times;</button>
+      </div>
+      <div class="song-pop-mat">
+        <div class="song-pop-player">
+          <button type="button" class="song-pop-play" id="btn-pop-play" aria-label="Play Rathinamo - Female Version">
+            <span id="pop-play-glyph" aria-hidden="true">▶</span>
+          </button>
+          <div class="song-pop-track">
+            <strong>Rathinamo - Female Version</strong>
+            <small>Saurav Srisan</small>
+            <div class="song-pop-progress" id="song-pop-progress" role="slider" aria-label="Seek song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+              <div class="song-pop-bar" id="song-pop-bar"></div>
+            </div>
+            <div class="song-pop-time">
+              <span id="song-pop-cur">0:00</span>
+              <span id="song-pop-dur">--:--</span>
+            </div>
+          </div>
+        </div>
+        <a class="song-pop-spotify" href="https://open.spotify.com/track/5DM9FesTYD1piLenjk4WBL?si=2d1a669aa5194350" target="_blank" rel="noopener noreferrer">
+          <span>Full song &middot; Open on Spotify</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Settings & Chapters Popover -->
+    <aside id="settings-drawer" class="settings-drawer" hidden aria-label="Table settings and chapters">
+      <div class="drawer-head">
+        <span class="bloom-eyebrow">FOR PAVIYA<img class="swan-eyebrow-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></span>
+        <button type="button" class="drawer-close" id="btn-drawer-close" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="drawer-section">
+        <p class="drawer-label">Atmosphere</p>
+        <div class="drawer-toggles">
+          <button type="button" class="toggle-chip" id="toggle-light" aria-pressed="false">
+            <span aria-hidden="true">🕯</span> Candlelight
+          </button>
+          <button type="button" class="toggle-chip active" id="toggle-petals" aria-pressed="true">
+            <span aria-hidden="true">❀</span> Rose petals
+          </button>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <p class="drawer-label">Chapters on the table</p>
+        <div class="drawer-chapters" id="drawer-chapters"></div>
+      </div>
+      <div class="drawer-footer">
+        <button type="button" class="drawer-link" id="btn-open-finale">Go to keepsake finale</button>
+        <button type="button" class="drawer-link muted" id="btn-reset-progress">Seal &amp; start over</button>
+      </div>
+    </aside>
+
+    <!-- ============ SCENE 0: COVER ENVELOPE ============ -->
+    <section class="scene scene-cover active" id="scene-cover" aria-label="A letter for Paviya">
+      <div class="cover-inner">
+        <div class="cover-names bloom-on-table">
+          <p class="bloom-eyebrow">A LETTER FOR</p>
+          <h1>Paviya<img class="swan-heading-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></h1>
+        </div>
+
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-paper" aria-hidden="true">
+            <span class="env-script">Paviya,<img class="swan-heading-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></span>
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="env-pocket">
+            <svg viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true">
+              <path class="sides" d="M0 0 L50 34 L100 0" />
+              <path d="M0 64 L40 31 M100 64 L60 31" />
+            </svg>
+          </div>
+          <div class="env-flap" id="env-flap">
+            <div class="env-face env-front"></div>
+            <div class="env-face env-lining"></div>
+          </div>
+          <button type="button" class="env-seal" id="btn-seal" aria-label="Break the wax seal and open the letter">
+            <img src="assets/bloom/ornaments/seal.webp" alt="" />
+          </button>
+        </div>
+
+        <div class="cover-actions">
+          <p class="cover-from bloom-on-table">with love, Rithu</p>
+          <button type="button" class="bloom-button" id="btn-open-letter">Open the letter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 1: THE TABLE HUB ============ -->
+    <section class="scene scene-table" id="scene-table" aria-label="Everything on this table is yours" inert>
+      <div class="table-intro bloom-on-table">
+        <p class="bloom-eyebrow">FOR PAVIYA<img class="swan-eyebrow-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></p>
+        <h2 class="bloom-title">Everything on this table is yours</h2>
+        <p class="table-hint">Touch the objects on the table.</p>
+      </div>
+      <ul class="table-objects" id="table-objects" aria-label="Keepsake objects"></ul>
+    </section>
+
+    <!-- ============ SCENE 2: THE LETTER ============ -->
+    <section class="scene scene-letter" id="scene-letter" aria-label="The letter" inert>
+      <div class="scene-scroll" id="letter-scroll">
+        <article class="letter-paper cotton-paper">
+          <svg class="filigree tl" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M8 72 V24 C8 14 14 8 24 8 H72" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M14 54 C14 34 26 22 44 18 C30 28 24 38 22 52" fill="none" stroke="currentColor" stroke-width="1.1" />
+            <path d="M22 14 C28 22 36 22 42 14 C36 20 30 28 22 34" fill="none" stroke="currentColor" stroke-width="1.1" />
+            <circle cx="14" cy="14" r="2.6" fill="currentColor" />
+            <circle cx="32" cy="10" r="1.5" fill="currentColor" />
+            <circle cx="10" cy="32" r="1.5" fill="currentColor" />
+            <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+            <path d="M8 22 C4 20 4 14 10 14 C10 8 16 4 22 8" fill="none" stroke="currentColor" stroke-width="1.1" />
+            <path d="M52 10 C56 6 62 6 64 11 C62 15 56 14 52 10 Z" fill="currentColor" opacity="0.65" />
+            <path d="M10 52 C6 56 6 62 11 64 C15 62 14 56 10 52 Z" fill="currentColor" opacity="0.65" />
+          </svg>
+
+          <!-- Painted crimson & blush rose sprig top-right -->
+          <div class="letter-sprig" aria-hidden="true" id="letter-sprig"></div>
+
+          <header class="letter-header">
+            <p class="bloom-eyebrow">A LETTER FOR YOU</p>
+            <h2 class="letter-salutation">Paviya,<img class="swan-heading-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></h2>
+          </header>
+
+          <div class="letter-body" id="letter-body"></div>
+
+          <footer class="letter-sign">
+            <p>
+              <span class="sign-with">Forever your</span>
+              <span class="sign-name">Rithu.</span>
+              <span class="sign-by">By Rithik</span>
+            </p>
+            <div class="sign-seal" aria-hidden="true">
+              <img src="assets/bloom/ornaments/seal.webp" alt="" />
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 3: WHAT I LOVE (BOUQUET OF REASONS) ============ -->
+    <section class="scene scene-reasons" id="scene-reasons" aria-label="What I love about Paviya" inert>
+      <div class="reasons-stage">
+        <div class="bouquet-wrap" aria-hidden="true">
+          <div class="bouquet-art" id="reasons-bouquet"></div>
+        </div>
+
+        <svg class="twine-svg" id="twine-svg" aria-hidden="true">
+          <path id="twine-path-main" fill="none" stroke="#9e7f47" stroke-width="1.65" stroke-linecap="round" />
+          <path id="twine-path-hi" fill="none" stroke="#dfcaa0" stroke-width="0.65" stroke-dasharray="3 4" opacity="0.72" />
+        </svg>
+
+        <div class="reason-card cotton-paper" id="reason-card">
+          <span class="reason-eyelet" aria-hidden="true"></span>
+          <div class="reason-top">
+            <span class="bloom-eyebrow">A BOUQUET OF REASONS</span>
+            <span class="reason-count" id="reason-count">1 of 12</span>
+          </div>
+          <span class="reason-quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="reason-text" id="reason-text"></blockquote>
+          <div class="reason-controls">
+            <button type="button" class="bloom-button" id="btn-next-reason">
+              <span>Pick the next reason</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="circle-arrow-soft" id="btn-prev-reason" aria-label="Previous reason" title="Previous reason">
+              <span aria-hidden="true">&larr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 4: OUR STORY (OPEN BOOK) ============ -->
+    <section class="scene scene-story" id="scene-story" aria-label="Our story" inert>
+      <div class="story-stage">
+        <button type="button" class="story-nav prev" id="btn-story-prev" aria-label="Previous page">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
+        <div class="storybook" id="storybook">
+          <span class="book-corner tl" aria-hidden="true"></span>
+          <span class="book-corner tr" aria-hidden="true"></span>
+          <span class="book-corner bl" aria-hidden="true"></span>
+          <span class="book-corner br" aria-hidden="true"></span>
+
+          <div class="book-spread cotton-paper" id="book-spread">
+            <div class="book-page book-left" id="book-left">
+              <div class="pressed-specimen" id="pressed-specimen"></div>
+              <div class="specimen-tag" id="specimen-tag"></div>
+              <div class="book-roman" id="book-roman">&mdash; I &mdash;</div>
+            </div>
+            <div class="book-gutter" aria-hidden="true"></div>
+            <div class="book-page book-right" id="book-right">
+              <p class="bloom-eyebrow" id="book-chapter-eyebrow">OUR STORY</p>
+              <div class="book-prose" id="book-prose"></div>
+              <span class="book-fold-hint" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="story-nav next" id="btn-story-next" aria-label="Next page">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div class="book-indicator" id="book-indicator">Page I of X</div>
+    </section>
+
+    <!-- ============ SCENE 5: OUR PHOTOS (POLAROIDS) ============ -->
+    <section class="scene scene-photos" id="scene-photos" aria-label="Photos on the table" inert>
+      <div class="scene-scroll photos-scroll">
+        <div class="photos-header bloom-on-table">
+          <p class="bloom-eyebrow">PHOTOS ON THE TABLE</p>
+        </div>
+        <div class="polaroid-table" id="polaroid-table"></div>
+        <p class="photos-foot bloom-on-table">Tap any photo to hold it closer &middot; 17 memories</p>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 6: OUR DATE (KEEPSAKE CALENDAR) ============ -->
+    <section class="scene scene-date" id="scene-date" aria-label="Our special date" inert>
+      <div class="date-card cotton-paper">
+        <p class="bloom-eyebrow date-month" id="date-month">AUGUST &bull; 2026</p>
+        <div class="date-rule"></div>
+
+        <div class="wreath-wrap">
+          <div class="wreath-ring" id="rose-wreath" aria-hidden="true"></div>
+          <span class="date-day" id="date-day">30</span>
+        </div>
+
+        <p class="date-weekday" id="date-weekday">Sunday</p>
+        <div class="date-divider">
+          <span></span>
+          <span class="tiny-bud" aria-hidden="true"></span>
+          <span></span>
+        </div>
+
+        <p class="date-together-line" id="date-together-line">Together for 4 months and 2 days</p>
+        <p class="date-days-count" id="date-days-count">124</p>
+        <p class="date-days-label">DAYS TOGETHER</p>
+
+        <a class="date-location" href="https://maps.google.com/?q=6th+Ave,+Thiruvalluvar+Colony,+Anna+Nagar,+Chennai,+Tamil+Nadu+600040" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          <span>in 6th Ave, Thiruvalluvar Colony,<br />Anna Nagar, Chennai, Tamil Nadu<br />600040</span>
+        </a>
+
+        <svg class="filigree bl" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M8 72 V24 C8 14 14 8 24 8 H72" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <path d="M14 54 C14 34 26 22 44 18 C30 28 24 38 22 52" fill="none" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="14" cy="14" r="2.6" fill="currentColor" />
+          <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+          <path d="M52 10 C56 6 62 6 64 11 C62 15 56 14 52 10 Z" fill="currentColor" opacity="0.65" />
+          <path d="M10 52 C6 56 6 62 11 64 C15 62 14 56 10 52 Z" fill="currentColor" opacity="0.65" />
+        </svg>
+        <svg class="filigree br" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M8 72 V24 C8 14 14 8 24 8 H72" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <path d="M14 54 C14 34 26 22 44 18 C30 28 24 38 22 52" fill="none" stroke="currentColor" stroke-width="1.1" />
+          <circle cx="14" cy="14" r="2.6" fill="currentColor" />
+          <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+          <path d="M52 10 C56 6 62 6 64 11 C62 15 56 14 52 10 Z" fill="currentColor" opacity="0.65" />
+          <path d="M10 52 C6 56 6 62 11 64 C15 62 14 56 10 52 Z" fill="currentColor" opacity="0.65" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 7: OUR PLACES (KEEPSAKE MAP) ============ -->
+    <section class="scene scene-places" id="scene-places" aria-label="Our places" inert>
+      <div class="places-card cotton-paper">
+        <span class="book-corner tl" aria-hidden="true"></span>
+        <span class="book-corner tr" aria-hidden="true"></span>
+        <span class="book-corner bl" aria-hidden="true"></span>
+        <span class="book-corner br" aria-hidden="true"></span>
+
+        <div class="places-map-col">
+          <div class="vintage-map" id="vintage-map">
+            <svg class="map-svg" viewBox="0 0 420 340" role="img" aria-label="Illustrated map of 6th Ave, Thiruvalluvar Colony, Anna Nagar, Chennai">
+              <defs>
+                <radialGradient id="mapWarm" cx="50%" cy="50%" r="70%">
+                  <stop offset="0%" stop-color="#f8efe1" />
+                  <stop offset="100%" stop-color="#e5d5bc" />
+                </radialGradient>
+                <pattern id="mapGrid" width="42" height="42" patternUnits="userSpaceOnUse">
+                  <path d="M 42 0 L 0 0 0 42" fill="none" stroke="#c8b394" stroke-width="0.5" opacity="0.55" />
+                </pattern>
+              </defs>
+              <rect width="420" height="340" fill="url(#mapWarm)" />
+              <rect width="420" height="340" fill="url(#mapGrid)" />
+
+              <!-- Anna Nagar Parkland -->
+              <path d="M275 82 C310 66, 360 72, 376 112 C384 146, 355 170, 326 168 C295 166, 266 132, 275 82 Z" fill="#cfd8bf" stroke="#a6b692" stroke-width="1" opacity="0.7" />
+              <text x="328" y="124" text-anchor="middle" class="map-park-label">Tower Park</text>
+
+              <!-- Cooum-inspired soft waterway curve at bottom -->
+              <path d="M-10 295 C75 268, 165 320, 265 282 C335 256, 385 270, 430 258 L430 345 L-10 345 Z" fill="#cad8dc" opacity="0.55" />
+              <path d="M-10 295 C75 268, 165 320, 265 282 C335 256, 385 270, 430 258" fill="none" stroke="#9ab2b9" stroke-width="1.4" opacity="0.7" />
+
+              <!-- Anna Nagar grid avenues -->
+              <g stroke="#fff8ec" stroke-linecap="round">
+                <path d="M-10 156 L430 144" stroke-width="11" />
+                <path d="M-10 218 L430 206" stroke-width="7" />
+                <path d="M-10 92 L430 82" stroke-width="6" />
+                <path d="M108 -10 L118 350" stroke-width="7" />
+                <path d="M202 -10 L214 350" stroke-width="9" />
+                <path d="M294 -10 L302 350" stroke-width="6" />
+                <path d="M160 150 L164 212" stroke-width="5" />
+              </g>
+              <g stroke="#cfb999" stroke-width="0.9" fill="none">
+                <path d="M-10 151 L430 139" />
+                <path d="M-10 161 L430 149" />
+                <path d="M198 -10 L210 350" />
+                <path d="M207 -10 L219 350" />
+              </g>
+
+              <!-- Anna Nagar Roundtana -->
+              <circle cx="208" cy="150" r="18" fill="#efe2cc" stroke="#b99c74" stroke-width="1.5" />
+              <circle cx="208" cy="150" r="7" fill="#c7d2b8" />
+
+              <!-- Street labels -->
+              <text x="112" y="140" class="map-road-label" transform="rotate(-1.6 112 140)">2nd Avenue</text>
+              <text x="58" y="206" class="map-road-label" transform="rotate(-1.6 58 206)">6th Avenue</text>
+              <text x="200" y="66" class="map-road-label">Thiruvalluvar Colony</text>
+              <text x="82" y="246" class="map-city-label">ANNA NAGAR</text>
+              <text x="260" y="318" class="map-city-sub">CHENNAI &middot; TAMIL NADU</text>
+
+              <!-- Route dash curving softly to the pin -->
+              <path d="M208 150 Q190 190 162 208" fill="none" stroke="#8e2433" stroke-width="1.8" stroke-dasharray="4 4" />
+
+              <!-- Pulsing rose pin -->
+              <g class="map-pin-group" transform="translate(162, 208)">
+                <circle class="pin-pulse" r="22" fill="#8e2433" opacity="0.18" />
+                <circle r="11" fill="#8e2433" opacity="0.2" />
+                <path d="M0 -30 C-10 -30 -16 -22 -16 -13 C-16 -3 0 8 0 8 C0 8 16 -3 16 -13 C16 -22 10 -30 0 -30 Z" fill="#8e2433" stroke="#fff9f2" stroke-width="2" />
+                <path d="M0 -20.5 C-3 -24 -7.5 -21.5 -6.5 -17 C-5.8 -14 0 -10.5 0 -10.5 C0 -10.5 5.8 -14 6.5 -17 C7.5 -21.5 3 -24 0 -20.5 Z" fill="#fff6ee" />
+              </g>
+
+              <!-- Compass Rose -->
+              <g transform="translate(56, 56)" opacity="0.72">
+                <circle r="24" fill="none" stroke="#8c7252" stroke-width="0.9" />
+                <path d="M0 -21 L4 -4 L21 0 L4 4 L0 21 L-4 4 L-21 0 L-4 -4 Z" fill="#8c7252" opacity="0.45" />
+                <path d="M0 -21 L3 0 L0 0 Z" fill="#8e2433" />
+                <text y="-26" text-anchor="middle" class="map-compass-n">N</text>
+              </g>
+
+              <!-- Decorative inner border -->
+              <rect x="10" y="10" width="400" height="320" fill="none" stroke="#b99c74" stroke-width="1" opacity="0.65" />
+            </svg>
+            <iframe
+              id="live-map-frame"
+              class="live-map-frame"
+              title="Live map of Anna Nagar, Chennai"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              hidden
+            ></iframe>
+          </div>
+          <div class="map-switch-row">
+            <button type="button" class="mini-pill" id="btn-toggle-map">Switch to live map</button>
+          </div>
+        </div>
+
+        <div class="places-info-col">
+          <p class="bloom-eyebrow">OUR PLACES</p>
+          <h2 class="bloom-title">Where my heart finds you</h2>
+          <p class="places-address">6th Ave, Thiruvalluvar Colony,<br />Anna Nagar, Chennai,<br />Tamil Nadu 600040</p>
+          <p class="places-note">Even an ordinary street feels completely different when you&rsquo;re around. One day, every road leads us to the same peaceful home.</p>
+          <p class="places-coords">13.0850&deg; N &middot; 80.2101&deg; E</p>
+          <a class="bloom-button" href="https://maps.google.com/?q=6th+Ave,+Thiruvalluvar+Colony,+Anna+Nagar,+Chennai,+Tamil+Nadu+600040" target="_blank" rel="noopener noreferrer">
+            <span>Open in Google Maps</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 8: OUR DREAMS (DANDELION) ============ -->
+    <section class="scene scene-dreams" id="scene-dreams" aria-label="Our dreams" inert>
+      <div class="dreams-stage">
+        <div class="dandelion-col">
+          <div class="dandelion-wrap" id="dandelion-wrap" aria-hidden="true"></div>
+          <button type="button" class="bloom-button dandelion-btn" id="btn-blow">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+              <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+              <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+            </svg>
+            <span id="blow-label">Blow the dandelion</span>
+          </button>
+        </div>
+
+        <div class="dreams-copy-col">
+          <div class="dreams-head bloom-on-table">
+            <p class="bloom-eyebrow">DANDELION</p>
+            <h2 class="bloom-title">Our dreams</h2>
+            <p class="dreams-sub" id="dreams-sub">Each seed carries one of our dreams.</p>
+          </div>
+          <div class="dream-slip-area" id="dream-slip-area"></div>
+          <div class="dream-collection" id="dream-collection"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 9: OUR SONG (VINYL + SPOTIFY) ============ -->
+    <section class="scene scene-song" id="scene-song" aria-label="Our song" inert>
+      <div class="song-stage">
+        <div class="vinyl-col">
+          <div class="turntable" id="turntable">
+            <div class="vinyl-disc" id="vinyl-disc" role="button" tabindex="0" aria-label="Toggle vinyl record spin">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-sheen"></div>
+              <div class="vinyl-label">
+                <svg class="label-arc" viewBox="0 0 140 140" aria-hidden="true">
+                  <defs>
+                    <path id="topArc" d="M 22,70 A 48,48 0 0,1 118,70" />
+                    <path id="botArc" d="M 118,70 A 48,48 0 0,1 22,70" />
+                  </defs>
+                  <text class="arc-text"><textPath href="#topArc" startOffset="50%" text-anchor="middle">FOR PAVIYA</textPath></text>
+                  <text class="arc-text"><textPath href="#botArc" startOffset="50%" text-anchor="middle">CHOSEN BY RITHU</textPath></text>
+                </svg>
+                <div class="label-rose" id="label-rose" aria-hidden="true"></div>
+                <span class="vinyl-spindle"></span>
+              </div>
+            </div>
+            <div class="tonearm-rest" aria-hidden="true"></div>
+            <div class="tonearm" id="tonearm" aria-hidden="true">
+              <div class="tonearm-pivot"></div>
+              <div class="tonearm-rod"></div>
+              <div class="tonearm-head"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="song-card cotton-paper">
+          <p class="bloom-eyebrow">FOR PAVIYA<img class="swan-eyebrow-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></p>
+          <h2 class="bloom-title">Our song</h2>
+          <p class="song-sub">Some things only a song can say.</p>
+          <p class="song-script">Chosen by Rithu</p>
+
+          <div class="spotify-box">
+            <iframe
+              id="spotify-iframe"
+              data-testid="embed-iframe"
+              style="border-radius:12px"
+              title="Rathinamo - Female Version by Saurav Srisan on Spotify"
+              src="https://open.spotify.com/embed/track/5DM9FesTYD1piLenjk4WBL?utm_source=generator&amp;theme=0&amp;si=5739e894176a4e6d"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allowfullscreen=""
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="song-progress-inline" id="song-progress-inline" role="slider" aria-label="Seek song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="song-pop-bar" id="song-inline-bar"></div>
+          </div>
+
+          <div class="song-meta-row">
+            <button type="button" class="song-spin-status" id="btn-toggle-spin">
+              <span class="spin-dot"></span>
+              <span id="spin-status-text">Paused &middot; Tap to play</span>
+            </button>
+            <a class="spotify-link" href="https://open.spotify.com/track/5DM9FesTYD1piLenjk4WBL?si=2d1a669aa5194350" target="_blank" rel="noopener noreferrer">
+              Open on Spotify <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 10: FINALE KEEPSAKE ============ -->
+    <section class="scene scene-finale" id="scene-finale" aria-label="With love, Rithu" inert>
+      <button type="button" class="finale-close" id="btn-finale-close" aria-label="Return to the table">&times;</button>
+      <div class="finale-layout">
+        <div class="finale-bouquet" id="finale-bouquet" aria-hidden="true"></div>
+        <div class="finale-card cotton-paper">
+          <p class="bloom-eyebrow">FOR PAVIYA<img class="swan-eyebrow-mark" src="assets/bloom/flowers/swan-inline.png?v=14" alt="" /></p>
+          <h2 class="finale-sign">
+            <span class="finale-with">With love,</span>
+            <span class="finale-who">Rithu</span>
+          </h2>
+          <p class="finale-closing">Every flower on this table was chosen for you. Keep this letter close; our story keeps blooming.</p>
+          <div class="finale-seal" aria-hidden="true">
+            <img src="assets/bloom/ornaments/seal.webp" alt="" />
+          </div>
+        </div>
+
+        <div class="finale-recap" id="finale-recap"></div>
+
+        <div class="finale-actions">
+          <button type="button" class="bloom-button" id="btn-read-whole">Read the whole letter</button>
+          <button type="button" class="bloom-quiet" id="btn-open-again">Open it again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini floating song bar on Table hub (optional after visiting Song) -->
+    <div class="mini-song-card" id="mini-song-card" hidden>
+      <div class="mini-song-head">
+        <span class="mini-vinyl-icon" aria-hidden="true"></span>
+        <div class="mini-song-copy">
+          <button type="button" class="mini-song-title" id="btn-mini-open-song">Our song</button>
+          <span class="mini-song-sub">Rathinamo - Female Version &middot; Saurav Srisan</span>
+        </div>
+        <button type="button" class="mini-song-close" id="btn-mini-close" aria-label="Hide song card">&times;</button>
+      </div>
+      <div class="mini-song-player">
+        <button type="button" class="mini-play-link" id="btn-mini-play" aria-label="Play Rathinamo - Female Version">
+          <span class="mini-cover" aria-hidden="true">♪</span>
+          <span class="mini-track-meta">
+            <strong>Rathinamo - Female Version</strong>
+            <small>Saurav Srisan</small>
+          </span>
+          <span class="mini-play-btn" id="mini-play-glyph" aria-hidden="true">▶</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ FLOATING BOTTOM NAVIGATION DOCK ============ -->
+    <nav class="bloom-dock" id="bloom-dock" aria-label="Story navigation" hidden>
+      <div class="dock-popover" id="dock-popover" hidden></div>
+
+      <button type="button" class="dock-back" id="btn-dock-back">
+        <span aria-hidden="true">&larr;</span>
+        <span>The table</span>
+      </button>
+
+      <button type="button" class="dock-mid" id="btn-dock-menu" aria-expanded="false" aria-controls="dock-popover">
+        <div class="dock-mid-top">
+          <span class="dock-title" id="dock-title">The letter</span>
+        </div>
+        <div class="dock-mid-bot">
+          <span class="dock-pips" id="dock-pips" aria-hidden="true"></span>
+          <span class="dock-count" id="dock-count">1 of 8</span>
+        </div>
+      </button>
+
+      <button type="button" class="dock-chevron" id="btn-dock-chevron" aria-label="Toggle chapter list">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+      </button>
+
+      <button type="button" class="dock-next" id="btn-dock-next">
+        <span class="dock-next-text">
+          <small id="dock-next-eyebrow">NEXT</small>
+          <strong id="dock-next-label">What I love</strong>
+        </span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </nav>
+
+    <!-- ============ POLAROID LIGHTBOX ============ -->
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-label="Expanded photo">
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <button type="button" class="lightbox-close" id="btn-lb-close" aria-label="Close photo">&times;</button>
+      <button type="button" class="lightbox-nav prev" id="btn-lb-prev" aria-label="Previous photo">&larr;</button>
+      <div class="lightbox-frame-wrap">
+        <div class="lightbox-polaroid" id="lightbox-polaroid">
+          <span class="lb-tape" aria-hidden="true"></span>
+          <div class="lb-img-box">
+            <img id="lb-img" src="" alt="" />
+          </div>
+          <div class="lb-meta">
+            <span class="lb-caption" id="lb-caption"></span>
+            <span class="lb-counter" id="lb-counter">1 / 17</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="lightbox-nav next" id="btn-lb-next" aria-label="Next photo">&rarr;</button>
+    </dialog>
+
+    <div class="sr-only" aria-live="polite" id="live-announce"></div>
+  </div>
+
+  <audio id="song-audio" preload="auto" loop src="assets/audio/rathinamo-female-version.mp3?v=20"></audio>
+  <script src="app.js?v=20"></script>
+</body>
+</html>
